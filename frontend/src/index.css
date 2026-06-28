@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { background-color: #09090f; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0f0f1e; }
+  ::-webkit-scrollbar-thumb { background: #2d2d5e; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3d3d72; }
+}
+
+@layer components {
+  /* Card base */
+  .card {
+    @apply bg-dark-600 border border-dark-400 rounded-card shadow-card;
+  }
+
+  /* Green accent text */
+  .text-accent { @apply text-pl-green; }
+
+  /* Table header cells */
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-text-dim uppercase tracking-wider;
+  }
+
+  /* Table data cells */
+  .td {
+    @apply px-4 py-3 text-sm text-white whitespace-nowrap;
+  }
+
+  /* Table rows */
+  .tr {
+    @apply border-b border-dark-500 hover:bg-dark-500 transition-colors duration-150;
+  }
+
+  /* Form input */
+  .form-input {
+    @apply w-full bg-dark-700 border border-dark-400 rounded-xl px-4 py-2.5
+           text-white placeholder-text-muted text-sm
+           focus:outline-none focus:border-pl-green focus:ring-1 focus:ring-pl-green
+           transition-colors duration-200;
+  }
+
+  /* Form select */
+  .form-select {
+    @apply form-input appearance-none cursor-pointer;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-pl-green text-dark-900 font-semibold text-sm
+           hover:bg-pl-green-dark transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-dark-500 text-white font-medium text-sm border border-dark-400
+           hover:bg-dark-400 transition-all duration-200;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-red-500/20 text-red-400 font-medium text-sm border border-red-500/30
+           hover:bg-red-500/30 transition-all duration-200;
+  }
+
+  /* Badge variants */
+  .badge { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold; }
+  .badge-green  { @apply badge bg-pl-green/15 text-pl-green; }
+  .badge-purple { @apply badge bg-pl-purple-light/30 text-purple-300; }
+  .badge-yellow { @apply badge bg-yellow-500/20 text-yellow-400; }
+  .badge-red    { @apply badge bg-red-500/20 text-red-400; }
+  .badge-blue   { @apply badge bg-blue-500/20 text-blue-400; }
+  .badge-gray   { @apply badge bg-dark-400 text-text-dim; }
+}

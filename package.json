@@ -1,0 +1,16 @@
+{
+  "name": "premier-league-management-system",
+  "version": "1.0.0",
+  "description": "Full-stack Premier League Management System — React + Node.js/Express + Oracle",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -n API,UI -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "start": "concurrently -n API,UI -c blue,green \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "build:frontend": "npm --prefix frontend run build",
+    "lint": "echo 'No linter configured at root level'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
